@@ -49,7 +49,7 @@ I file `.parquet` in `out/data/mart/` sono leggibili da pandas, Polars, DuckDB, 
 
 ```bash
 pip install -e ".[dev,pipeline]"
-TOOLKIT_ALLOW_SCRIPT_SOURCE=1 make run
+make run
 ```
 
 ## Approfondimenti

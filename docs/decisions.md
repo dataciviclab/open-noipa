@@ -13,6 +13,30 @@ Il portale fornisce CSV già puliti e aggregati (~18-36k righe/mese) in
 **Trade-off**: I CSV sono aggregati (non triples raw) — meno flessibili
 per query SPARQL arbitrarie, ma perfetti per analisi tabulare.
 
+**Stato**: **superato** dalla migrazione a SPARQL del 2026-12-04 (issue #17,
+vedi sotto).
+
+## 2026-12-04: migrazione a SPARQL (issue #17)
+
+**Stato**: completata la migrazione dei 6 dataset; `scripts/fetch_noipa.py`
+rimosso e gate `TOOLKIT_ALLOW_SCRIPT_SOURCE` tolto dalla CI.
+
+**Motivo**: il portlet Liferay risponde 403 WAF sull'azione `getDettaglio`;
+l'endpoint SPARQL è raggiungibile in GET ed è aggiornato al mese corrente.
+
+**Come**:
+- una query per classe/anno per amministrati, pendolarismo, contratti, fiscali;
+- 12 source mensili per assenze e previdenziali: l'endpoint tronca a 750.000
+  righe per risposta e le query annuali superano il cap; `clean.read.mode: all`
+  unisce i 12 file;
+- `format=csv` sul query param (l'endpoint ignora `Accept`);
+- `entry_id` conserva il grano del grafo, il mart aggrega come prima;
+- 2019-01 previdenziali (grafo parziale) e 2025-03 pendolarismo (grafo
+  corrotto) esclusi, documentati in `docs/sources.md`.
+
+**Verifica**: confronto mensile con il clean pubblicato; conteggi e somme
+coincidono, con più entry dove il grafo è più fine (dettaglio nei commit).
+
 ## 2026-11-26: `noipa_assenze` sospeso dalle analisi finché la fonte non chiarisce l'unità
 
 **Stato**: **superato** dalla risposta MEF del 04/12/2026 (vedi sotto). Il

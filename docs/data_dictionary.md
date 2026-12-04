@@ -1,5 +1,11 @@
 # Dizionario dati
 
+## Nota comune
+
+`entry_id` è l'IRI della entry aggregata nel grafo NoiPA (chiave tecnica della
+riga), **non un identificativo di persona**. È presente nei clean dei dataset
+migrati a SPARQL.
+
 ## noipa_amministrati
 
 | Colonna | Tipo | Descrizione |

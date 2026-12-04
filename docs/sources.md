@@ -16,8 +16,10 @@
 
 Il canale primario è l'endpoint SPARQL. Il portlet Liferay che serviva i CSV
 aggregati risponde 403 WAF sull'azione `getDettaglio` (issue
-[#17](https://github.com/dataciviclab/open-noipa/issues/17)); i dataset stanno
-migrando a query SPARQL per classe e per anno.
+[#17](https://github.com/dataciviclab/open-noipa/issues/17)); tutti i dataset
+usano query SPARQL per classe. Assenze e ritenute previdenziali usano **12
+source mensili** perché l'endpoint tronca a 750.000 righe per risposta; gli
+altri usano una query per anno.
 
 ## Anomalie note
 
