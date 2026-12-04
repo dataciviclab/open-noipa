@@ -15,7 +15,8 @@ per query SPARQL arbitrarie, ma perfetti per analisi tabulare.
 
 ## 2026-11-26: `noipa_assenze` sospeso dalle analisi finché la fonte non chiarisce l'unità
 
-**Stato**: aperto. Issue [#13](https://github.com/dataciviclab/open-noipa/issues/13).
+**Stato**: **superato** dalla risposta MEF del 04/12/2026 (vedi sotto). Il
+punto 2 di #13 è chiuso; restano il punto 1 e il punto 4.
 
 **Evidenza**:
 - `howManyAssenze`/`numero` è descritto dalla fonte come «numero di ore o
@@ -30,11 +31,42 @@ per query SPARQL arbitrarie, ma perfetti per analisi tabulare.
   previdenziali: è un cambio di fonte, non dell'extract.
 
 **Decisione**:
-- non applicare conversioni (÷100) a clean/mart finché MEF/RGS non conferma;
+- non applicare conversioni (÷100) a clean/mart: la risposta del 04/12/2026
+  conferma che non serve (vedi sotto);
 - non usare `noipa_assenze` per confronti pre/post giugno 2025 né per claim
   su «giorni di malattia»;
 - aggiornare README, data dictionary e Discussion #10 con l'avvertenza;
-- chiedere chiarimento a `ufficio9dsii.dag@mef.gov.it` (punto di contatto DCAT).
+- chiarimento chiesto a `ufficio9dsii.dag@mef.gov.it` (punto di contatto
+  DCAT); risposta ricevuta il 04/12/2026 (vedi sotto).
 
 **Riferimenti**: manuale LOD NoiPA §2.27, OWL `howManyAssenze`,
 metadati DCAT del dataset, Discussion #10.
+
+## 2026-12-04: MEF chiarisce `noipa_assenze` — giorni/ore, cumulativo di carriera
+
+**Fonte**: risposta dell'Ufficio 9 DSI I DAG del MEF, 04/12/2026 16:04, alla
+PEC del 26/11/2026. Il messaggio è arrivato in `ANOMALIA` (firma non
+attendibile) perché la casella di destinazione è posta ordinaria: contenuto
+leggibile, senza valore legale.
+
+**Cosa ha detto**:
+- `GG` = giorni interi; `HH` = ore;
+- `howManyAssenze` è **cumulativo dall'inizio del rapporto di lavoro**, non
+  il mese di osservazione;
+- da giugno 2025, reingegnerizzazione della base dati: cambiate descrizioni
+  delle causali e regole di inclusione delle amministrazioni.
+
+**Conseguenze**:
+- l'ipotesi «centesimi di giornata (÷100)» è **sbagliata**: non applicare
+  conversioni;
+- il dataset **non è una misura mensile**: il mart attuale somma cumulati di
+  carriera per gruppo e non va letto come flusso del mese;
+- per un flusso mensile servirebbe la differenza per contratto tra due
+  mensilità; il contratto non è nell'open data aggregato;
+- la discontinuità giugno 2025 resta: separare le serie pre/post;
+- aggiornare README, `docs/data_dictionary.md` e Discussion #10.
+
+**Decisione**: usare `noipa_assenze` solo come **stock cumulato per gruppo**,
+con il caveat; nessun claim su «giorni/mese» né confronti pre/post giugno 2025.
+Il punto 2 di #13 è chiuso; restano punto 1 (verifica diretta sul portale) e
+punto 4.
