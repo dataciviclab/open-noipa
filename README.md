@@ -64,7 +64,7 @@ Il forum è attivo. Ecco le discussioni principali:
 - [Panoramica: 2,08 milioni di dipendenti dove lavorano](https://github.com/dataciviclab/open-noipa/discussions/7)
 - [Pendolarismo: 62% commuta, a Roma 70%](https://github.com/dataciviclab/open-noipa/discussions/8)
 - [Stipendi: da Roma a Civitavecchia](https://github.com/dataciviclab/open-noipa/discussions/9)
-- [Assenze: il dato NoiPA è in verifica (unità non documentata)](https://github.com/dataciviclab/open-noipa/discussions/10)
+- [Assenze: 61,7 M giorni di malattia cumulati al nov 2026, non 64 M giorni/mese](https://github.com/dataciviclab/open-noipa/discussions/10)
 - [Invecchiamento: Salerno 49% over 55](https://github.com/dataciviclab/open-noipa/discussions/11)
 - [Contributi previdenziali: il datore paga il 73%](https://github.com/dataciviclab/open-noipa/discussions/12)
 
