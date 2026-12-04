@@ -52,6 +52,9 @@ contratto** tra due mensilità; il contratto non è presente in questo open data
 
 Fonte: risposta dell'Ufficio 9 DSI I DAG del MEF, 04/12/2026 (issue #13).
 
+Nel mart, `totale_cumulato` è la somma dei cumulati di carriera del gruppo nel
+mese: non è un flusso mensile e non va usato per «giorni/mese».
+
 ### Discontinuità giugno 2025
 
 Da `2025-06` la fonte ha cambiato tassonomia, copertura e base dati

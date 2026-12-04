@@ -2,6 +2,7 @@
 -- Solo typing/cast. Niente aggregazioni.
 -- `numero` è cumulativo dall'inizio del rapporto, non un valore mensile.
 SELECT
+    entry_id,
     normalize_string(comune_della_sede) AS comune_della_sede,
     normalize_string(amministrazione) AS amministrazione,
     cast_int(eta_min) AS eta_min,
