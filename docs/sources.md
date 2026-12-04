@@ -38,5 +38,5 @@ altri usano una query per anno.
 
 ## Range temporale
 
-- Personale: gen 2019 — oggi (~80 mesi)
+- Personale: gen 2019 — nov 2026 (~95 mesi, `entries-201901`–`entries-202611`)
 - Pensioni: gen 2017 — oggi (endpoint separato, non incluso)

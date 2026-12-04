@@ -8,14 +8,14 @@ NoiPA è il sistema che paga ogni dipendente della Pubblica Amministrazione ital
 
 | Dataset | Righe/mese | Periodo | Cosa misura |
 |---|---|---|---|
-| `noipa_amministrati` | ~20k | 2019-2026 | Dipendenti per comune, fascia di età, genere |
-| `noipa_contratti` | ~25k | 2019-2026 | Comparto, inquadramento, amministrazione |
-| `noipa_ritenute_fiscali` | ~25k | 2019-2026 | Imponibile, IRPEF, numero cedolini |
+| `noipa_amministrati` | ~22k | 2019-2026 | Dipendenti per comune, fascia di età, genere |
+| `noipa_contratti` | ~30k | 2019-2026 | Comparto, inquadramento, amministrazione |
+| `noipa_ritenute_fiscali` | ~29k | 2019-2026 | Imponibile, IRPEF, numero cedolini |
 | `noipa_pendolarismo` | ~25k | 2021-2026 | Domicilio vs sede di lavoro, distanza KM |
-| `noipa_assenze` | ~140k | 2019-2026 | Assenze per causale — cumulato di carriera (giorni/ore), non mensile |
-| `noipa_ritenute_previdenziali` | ~110k | 2019-2026 | Contributi INPS: split dipendente/datore |
+| `noipa_assenze` | ~169k | 2019-2026 | Assenze per causale — cumulato di carriera (giorni/ore), non mensile |
+| `noipa_ritenute_previdenziali` | ~137k | 2019-2026 | Contributi INPS: split dipendente/datore |
 
-**Totale**: ~345k righe/mese, ~33 milioni di righe dal 2019.
+**Totale**: ~410k righe/mese, ~31 milioni di righe dal 2019.
 
 Fonte: [dati-noipa.mef.gov.it](https://dati-noipa.mef.gov.it/cl/web/open-data/dataset) (MEF/RGS, CC-BY-4.0).
 
