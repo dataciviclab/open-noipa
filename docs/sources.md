@@ -3,14 +3,29 @@
 ## NoiPA Open Data
 
 - **Portale**: https://dati-noipa.mef.gov.it/cl/web/open-data/dataset
-- **Endpoint SPARQL**: https://sparql-noipa.mef.gov.it/sparql (GET only, XML)
+- **Endpoint SPARQL**: https://sparql-noipa.mef.gov.it/sparql
+  - accetta solo `GET` (il `POST` risponde 403 WAF);
+  - ignora l'header `Accept`; per il CSV usare `?format=csv`, per JSON
+    `?format=application/sparql-results+json`;
+  - grafi mensili `entries-YYYYMM` (201901–202611), più `tipologiche` (label),
+    `ontology` e `metadata`.
 - **Gestore**: MEF/RGS via SOGEI S.p.A.
 - **License**: CC-BY-4.0
 
 ## Accesso dati
 
-CSV aggregati disponibili via portale Liferay. Ogni entry type ha un CSV
-per mese con colonne specifiche già pulite e aggregate.
+Il canale primario è l'endpoint SPARQL. Il portlet Liferay che serviva i CSV
+aggregati risponde 403 WAF sull'azione `getDettaglio` (issue
+[#17](https://github.com/dataciviclab/open-noipa/issues/17)); i dataset stanno
+migrando a query SPARQL per classe e per anno.
+
+## Anomalie note
+
+- **Pendolarismo 2025-03**: quasi tutti i soggetti del grafo `entries-202503`
+  hanno due valori per `hasPlace`/`howMany`/`hasDistanceRange`, non
+  riconciliabili (collisione di ID). La migrazione esclude il mese invece di
+  pubblicare un prodotto cartesiano. Il vecchio CSV del portlet aveva 30.000
+  righe esatte, probabilmente un troncamento del portlet.
 
 ## Range temporale
 

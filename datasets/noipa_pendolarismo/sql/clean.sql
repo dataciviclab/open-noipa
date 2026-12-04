@@ -2,6 +2,7 @@
 -- Solo typing/cast. Niente aggregazioni.
 -- Le colonne distance possono essere ' ' → cast_double restituisce NULL, poi COALESCE a 0.
 SELECT
+    entry_id,
     normalize_string(provincia_della_sede) AS provincia_della_sede,
     normalize_string(comune_della_sede) AS comune_della_sede,
     normalize_string(stesso_comune) AS stesso_comune,
