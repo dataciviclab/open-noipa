@@ -7,9 +7,9 @@ dataset:
   tags: [pa, personale, assenze, malattia, mef, noipa]
   category: pubblica-amministrazione
   description: >
-    Assenze contabilizzate personale PA — per causale, granularità
-    oraria/giornaliera, comune, amministrazione, genere, eta'.
-    Dati NoiPA/MEF (2021-2026), CSV aggregati dal portale open data.
+    Assenze contabilizzate personale PA — quantità cumulativa dall'inizio del
+    rapporto di lavoro (giorni o ore, non mensile), per causale, granularità,
+    comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2019-2026).
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
