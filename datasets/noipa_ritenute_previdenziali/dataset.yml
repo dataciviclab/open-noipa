@@ -8,23 +8,497 @@ dataset:
   category: pubblica-amministrazione
   description: >
     Ritenute previdenziali personale PA — contributi INPS dipendente/datore
-    per tipo, comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2019-2026).
+    per tipo, comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2019-2026)
+    dal endpoint SPARQL.
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
+  # L'endpoint tronca a 750.000 righe per risposta: una query per mese
+  # resta sotto il cap (max ~150k righe) e il CLEAN legge i 12 file
+  # con mode: all. Il 2019-01 è un grafo parziale: il CLEAN lo esclude.
+  output_policy: overwrite
   sources:
-    - name: "noipa_ritenute_prev_csv"
-      type: "script"
-      args:
-        command: "python ../../scripts/fetch_noipa.py EntryCedolinoRitenutePrevidenziali raw_input.csv {year}01 {year}12"
-        output: "raw_input.csv"
+    - name: "noipa_previdenziali_01"
+      type: "sparql"
       primary: true
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}01> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_02"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}02> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_03"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}03> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_04"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}04> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_05"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}05> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_06"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}06> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_07"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}07> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_08"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}08> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_09"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}09> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_10"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}10> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_11"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}11> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
+
+    - name: "noipa_previdenziali_12"
+      type: "sparql"
+      client:
+        timeout: 300
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?ritenuta_previdenziale
+                 ?importo_lavoratore ?importo_datore ?numero_cedolini ?month
+          WHERE {
+            GRAPH <https://sparql-noipa.mef.gov.it/entries-{year}12> {
+              ?s a ont:EntryCedolinoRitenutePrevidenziali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:ritenutePrevidenzialiDipendente ?importo_lavoratore ;
+                 ont:ritenutePrevidenzialiDatore ?importo_datore ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:entePrevidenziale ?ep ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?ep rdfs:label ?ritenuta_previdenziale .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [comune_della_sede, amministrazione, eta_min, eta_max, sesso, ritenuta_previdenziale, importo_lavoratore, importo_datore, numero_cedolini, month]
+  read:
+    source: auto
+    mode: all
+    header: true
+    delim: ","
+    encoding: "utf-8"
+  required_columns: [entry_id, comune_della_sede, amministrazione, eta_min, eta_max, sesso, ritenuta_previdenziale, importo_lavoratore, importo_datore, numero_cedolini, month]
   validate:
     not_null: [comune_della_sede, amministrazione, ritenuta_previdenziale, month]
+    primary_key: [entry_id]
     min_rows: 100000
 
 mart:

@@ -30,6 +30,9 @@ migrando a query SPARQL per classe e per anno.
   `rdfs:label` nel grafo `tipologiche`. La query espone il codice IRI
   (`inquadramento_id`) e il clean usa la label se presente, altrimenti il
   codice — lo stesso valore che usava il CSV del portlet.
+- **Previdenziali 2019-01**: il grafo è parziale — 27.001 entry e 1,44 M
+  cedolini contro 41.134 righe e 2,22 M cedolini del CSV. La migrazione
+  esclude il mese: la serie parte da 2019-02.
 
 ## Range temporale
 
