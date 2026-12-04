@@ -8,21 +8,74 @@ dataset:
   category: pubblica-amministrazione
   description: >
     Contratti e inquadramenti personale PA — distribuzione per provincia,
-    amministrazione, comparto, livello. Dati NoiPA/MEF (2019-2026).
+    amministrazione, comparto, livello. Dati NoiPA/MEF (2019-2026) dal
+    endpoint SPARQL.
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
   sources:
-    - name: "noipa_contratti_csv"
-      type: "script"
-      args:
-        command: "python ../../scripts/fetch_noipa.py EntryContrattiGestiti raw_input.csv {year}01 {year}12"
-        output: "raw_input.csv"
+    - name: "noipa_contratti_sparql"
+      type: "sparql"
       primary: true
+      client:
+        timeout: 180
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?provincia_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?comparto ?inquadramento
+                 ?inquadramento_id ?numero ?month
+          WHERE {
+            GRAPH ?g {
+              ?s a ont:EntryContrattiGestiti ;
+                 ont:howMany ?numero ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:conCodiceComparto ?comp ;
+                 ont:conQualificaContrattuale ?qual ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            FILTER(STRSTARTS(STR(?g), "https://sparql-noipa.mef.gov.it/entries-{year}"))
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?provincia_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?comp rdfs:label ?comparto .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+            # 2026 non ha label per QualificaContrattuale: esponi anche il
+            # codice IRI (ultimo segmento); il clean usa la label se c'è,
+            # altrimenti il codice. UNION evita il piano lento di
+            # OPTIONAL+COALESCE su Virtuoso.
+            {
+              GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+                ?qual rdfs:label ?inquadramento
+              }
+            }
+            UNION
+            {
+              FILTER NOT EXISTS {
+                GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+                  ?qual rdfs:label ?x
+                }
+              }
+              BIND("" AS ?inquadramento)
+            }
+            BIND(REPLACE(STR(?qual), "^.*/", "") AS ?inquadramento_id)
+          }
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [provincia_della_sede, amministrazione, eta_min, eta_max, sesso, comparto, inquadramento, numero, month]
+  required_columns: [entry_id, provincia_della_sede, amministrazione, eta_min, eta_max, sesso, comparto, inquadramento, inquadramento_id, numero, month]
   validate:
     not_null: [provincia_della_sede, amministrazione, comparto, month]
     min_rows: 100000

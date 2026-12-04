@@ -26,6 +26,10 @@ migrando a query SPARQL per classe e per anno.
   riconciliabili (collisione di ID). La migrazione esclude il mese invece di
   pubblicare un prodotto cartesiano. Il vecchio CSV del portlet aveva 30.000
   righe esatte, probabilmente un troncamento del portlet.
+- **Contratti 2026**: le risorse `QualificaContrattuale` del 2026 non hanno
+  `rdfs:label` nel grafo `tipologiche`. La query espone il codice IRI
+  (`inquadramento_id`) e il clean usa la label se presente, altrimenti il
+  codice — lo stesso valore che usava il CSV del portlet.
 
 ## Range temporale
 
