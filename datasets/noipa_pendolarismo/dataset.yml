@@ -8,22 +8,57 @@ dataset:
   category: pubblica-amministrazione
   description: >
     Pendolarismo personale PA — distribuzione per provincia, comune,
-    distanza domicilio-lavoro. Dati NoiPA/MEF (2021-2026), CSV aggregati
-    dal portale open data.
+    distanza domicilio-lavoro. Dati NoiPA/MEF (2021-2026) dal endpoint SPARQL.
   years: [2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
   sources:
-    - name: "noipa_pendolarismo_csv"
-      type: "script"
-      args:
-        command: "python ../../scripts/fetch_noipa.py EntryPendolarismo raw_input.csv {year}01 {year}12"
-        output: "raw_input.csv"
+    - name: "noipa_pendolarismo_sparql"
+      type: "sparql"
       primary: true
+      client:
+        timeout: 180
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?provincia_della_sede ?comune_della_sede ?stesso_comune
+                 ?ente ?distance_min_KM ?distance_max_KM ?numero_amministrati ?month
+          WHERE {
+            GRAPH ?g {
+              ?s a ont:EntryPendolarismo ;
+                 ont:howMany ?numero_amministrati ;
+                 ont:hasPlace ?place ;
+                 ont:hasPlaceProvince ?prov ;
+                 ont:hasDistanceRange ?dist ;
+                 ont:sameMunicipality ?stesso_comune ;
+                 ont:inEnte ?e ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            FILTER(STRSTARTS(STR(?g), "https://sparql-noipa.mef.gov.it/entries-{year}"))
+            # 2025-03 è un grafo corrotto: quasi tutti i soggetti hanno due valori
+            # per hasPlace/howMany/hasDistanceRange, non riconciliabili. Escludilo
+            # invece di pubblicare un prodotto cartesiano (dettaglio in docs/sources.md).
+            FILTER(?month != 202503)
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?prov rdfs:label ?provincia_della_sede .
+              ?e rdfs:label ?ente .
+            }
+            # DistanceRange/1 (0-5) non ha minDistance; DistanceRange/8 (600+)
+            # non ha maxDistance. OPTIONAL + COALESCE nel clean coprono entrambi.
+            OPTIONAL { GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> { ?dist ont:minDistance ?distance_min_KM } }
+            OPTIONAL { GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> { ?dist ont:maxDistance ?distance_max_KM } }
+          }
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [provincia_della_sede, comune_della_sede, stesso_comune, ente, distance_min_KM, distance_max_KM, numero_amministrati, month]
+  required_columns: [entry_id, provincia_della_sede, comune_della_sede, stesso_comune, ente, distance_min_KM, distance_max_KM, numero_amministrati, month]
   validate:
     not_null: [provincia_della_sede, comune_della_sede, month]
     min_rows: 10000

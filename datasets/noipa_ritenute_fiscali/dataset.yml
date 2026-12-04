@@ -9,24 +9,56 @@ dataset:
   description: >
     Ritenute fiscali (IRPEF) personale PA — imponibile, importo IRPEF,
     numero cedolini per comune, amministrazione, genere, eta'.
-    Dati NoiPA/MEF (2019-2026).
+    Dati NoiPA/MEF (2019-2026) dal endpoint SPARQL.
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
   sources:
-    - name: "noipa_ritenute_csv"
-      type: "script"
-      args:
-        command: "python ../../scripts/fetch_noipa.py EntryCedolinoRitenuteFiscali raw_input.csv {year}01 {year}12"
-        output: "raw_input.csv"
+    - name: "noipa_ritenute_fiscali_sparql"
+      type: "sparql"
       primary: true
+      client:
+        timeout: 180
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT DISTINCT ?entry_id ?comune_della_sede ?amministrazione
+                 ?eta_min ?eta_max ?sesso ?imponibile_fiscale ?importo_IRPEF
+                 ?numero_cedolini ?month
+          WHERE {
+            GRAPH ?g {
+              ?s a ont:EntryCedolinoRitenuteFiscali ;
+                 ont:howManyCedolini ?numero_cedolini ;
+                 ont:imponibileIrpef ?imponibile_fiscale ;
+                 ont:ritenuteIrpef ?importo_IRPEF ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:inEnte ?ente ;
+                 ont:temporalID ?month .
+              BIND(?s AS ?entry_id)
+            }
+            FILTER(STRSTARTS(STR(?g), "https://sparql-noipa.mef.gov.it/entries-{year}"))
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?ente rdfs:label ?amministrazione .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [comune_della_sede, amministrazione, eta_min, eta_max, sesso, imponibile_fiscale, importo_IRPEF, numero_cedolini, month]
+  required_columns: [entry_id, comune_della_sede, amministrazione, eta_min, eta_max, sesso, imponibile_fiscale, importo_IRPEF, numero_cedolini, month]
   validate:
     not_null: [comune_della_sede, amministrazione, month]
-    primary_key: [comune_della_sede, amministrazione, eta_min, eta_max, sesso, month]
+    primary_key: [entry_id]
     min_rows: 100000
 
 mart:

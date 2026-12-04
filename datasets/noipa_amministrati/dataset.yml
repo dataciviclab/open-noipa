@@ -8,17 +8,42 @@ dataset:
   category: pubblica-amministrazione
   description: >
     Anagrafica personale PA — distribuzione per comune, fascia di eta',
-    genere. Dati NoiPA/MEF (2019-2026), CSV aggregati dal portale open data.
+    genere. Dati NoiPA/MEF (2019-2026) dal endpoint SPARQL.
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
 
 raw:
   sources:
-    - name: "noipa_amministrati_csv"
-      type: "script"
-      args:
-        command: "python ../../scripts/fetch_noipa.py EntryAmministrati raw_input.csv {year}01 {year}12"
-        output: "raw_input.csv"
+    - name: "noipa_amministrati_sparql"
+      type: "sparql"
       primary: true
+      client:
+        timeout: 180
+      args:
+        endpoint: "https://sparql-noipa.mef.gov.it/sparql"
+        accept_format: "csv"
+        # NoiPA ignora Accept e torna XML; ?format=csv dà il CSV diretto.
+        format: "csv"
+        query: |
+          PREFIX ont: <https://sparql-noipa.mef.gov.it/ontology/>
+          PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+          SELECT ?comune_della_sede ?eta_min ?eta_max ?sesso ?numero ?month
+          WHERE {
+            GRAPH ?g {
+              ?s a ont:EntryAmministrati ;
+                 ont:howMany ?numero ;
+                 ont:hasPlace ?place ;
+                 ont:hasAgeRange ?age ;
+                 ont:genderType ?sesso ;
+                 ont:temporalID ?month .
+            }
+            FILTER(STRSTARTS(STR(?g), "https://sparql-noipa.mef.gov.it/entries-{year}"))
+            GRAPH <https://sparql-noipa.mef.gov.it/tipologiche> {
+              ?place rdfs:label ?comune_della_sede .
+              ?age ont:minAge ?eta_min .
+              # AgeRange/6 (65+) non ha maxAge: OPTIONAL evita di perdere righe.
+              OPTIONAL { ?age ont:maxAge ?eta_max }
+            }
+          }
 
 clean:
   sql: "sql/clean.sql"

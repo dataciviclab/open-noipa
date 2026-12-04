@@ -12,14 +12,16 @@ pip install -e ".[dev,pipeline]"
 
 ## Pipeline
 
-I dati vengono scaricati dal portale open data NoiPA come CSV aggregati,
-poi passati attraverso clean (cast) e mart (pass-through).
+I dati vengono letti dall'endpoint SPARQL NoiPA per classe e per mese, poi
+passati attraverso clean (cast) e mart (aggregazione).
 
 ### Aggiungere un nuovo entry type
 
-1. Creare `datasets/noipa_<slug>/dataset.yml` con `type: script`
-2. Creare `sql/clean.sql` e `sql/mart_<slug>.sql`
-3. Usare `scripts/fetch_noipa.py <EntryType> raw_input.csv`
+1. Creare `datasets/noipa_<slug>/dataset.yml` con una source `type: sparql`
+   (endpoint `https://sparql-noipa.mef.gov.it/sparql`, `format: csv`);
+2. Creare `sql/clean.sql` e `sql/mart_<slug>.sql`;
+3. Se il mese supera ~750.000 righe, usare 12 source mensili e
+   `clean.read.mode: all` (l'endpoint tronca le risposte più grandi).
 
 ### Eseguire
 
@@ -31,6 +33,8 @@ make clean    # pulisci output
 
 ## Fonte dati
 
-- Portale: https://dati-noipa.mef.gov.it/cl/web/open-data/dataset
+- Endpoint SPARQL: https://sparql-noipa.mef.gov.it/sparql (GET, `format=csv`)
+- Portale: https://dati-noipa.mef.gov.it/cl/web/open-data/dataset (portlet CSV
+  bloccato da WAF, issue #17)
 - License: CC-BY-4.0
 - Dati mensili 2019-2026, 19 entry types disponibili

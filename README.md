@@ -8,18 +8,18 @@ NoiPA è il sistema che paga ogni dipendente della Pubblica Amministrazione ital
 
 | Dataset | Righe/mese | Periodo | Cosa misura |
 |---|---|---|---|
-| `noipa_amministrati` | ~20k | 2019-2026 | Dipendenti per comune, fascia di età, genere |
-| `noipa_contratti` | ~25k | 2019-2026 | Comparto, inquadramento, amministrazione |
-| `noipa_ritenute_fiscali` | ~25k | 2019-2026 | Imponibile, IRPEF, numero cedolini |
+| `noipa_amministrati` | ~22k | 2019-2026 | Dipendenti per comune, fascia di età, genere |
+| `noipa_contratti` | ~30k | 2019-2026 | Comparto, inquadramento, amministrazione |
+| `noipa_ritenute_fiscali` | ~29k | 2019-2026 | Imponibile, IRPEF, numero cedolini |
 | `noipa_pendolarismo` | ~25k | 2021-2026 | Domicilio vs sede di lavoro, distanza KM |
-| `noipa_assenze` | ~140k | 2019-2026 | Assenze per causale (malattia, congedi, aspettative) |
-| `noipa_ritenute_previdenziali` | ~110k | 2019-2026 | Contributi INPS: split dipendente/datore |
+| `noipa_assenze` | ~169k | 2019-2026 | Assenze per causale — cumulato di carriera (giorni/ore), non mensile |
+| `noipa_ritenute_previdenziali` | ~137k | 2019-2026 | Contributi INPS: split dipendente/datore |
 
-**Totale**: ~345k righe/mese, ~33 milioni di righe dal 2019.
+**Totale**: ~410k righe/mese, ~31 milioni di righe dal 2019.
 
 Fonte: [dati-noipa.mef.gov.it](https://dati-noipa.mef.gov.it/cl/web/open-data/dataset) (MEF/RGS, CC-BY-4.0).
 
-> ⚠️ **Assenze — unità in verifica (2026-11-26).** Il campo `numero` di `noipa_assenze` è pubblicato dalla fonte come «numero di ore o giorni», ma la scala non è documentata. I valori con granularità `GG` sono incompatibili con giorni per dipendente al mese; l'ipotesi più coerente è che siano **centesimi di giornata** (÷100). Da **giugno 2025** la fonte ha inoltre cambiato tassonomia e copertura delle amministrazioni: le serie prima/dopo non sono confrontabili. Non usare questi valori come giorni finché MEF/RGS non conferma. Dettagli: issue [#13](https://github.com/dataciviclab/open-noipa/issues/13).
+> ⚠️ **Assenze — dato cumulativo, non mensile (aggiornato 04/12/2026).** MEF/RGS ha chiarito che `numero` è in **giorni interi** (`GG`) o **ore** (`HH`) ed è **cumulativo dall'inizio del rapporto di lavoro**, non riferito al mese di osservazione. Non è quindi un flusso mensile: per il mese servirebbe la differenza **per contratto** tra due mensilità, e il contratto non è presente in questo open data aggregato. Da **giugno 2025** la fonte ha anche cambiato tassonomia, copertura e base dati: le serie prima/dopo non sono confrontabili. Dettagli: issue [#13](https://github.com/dataciviclab/open-noipa/issues/13).
 
 ## Esempi di domande
 
@@ -27,7 +27,7 @@ Fonte: [dati-noipa.mef.gov.it](https://dati-noipa.mef.gov.it/cl/web/open-data/da
 - **Quanto guadagna in media un funzionario comunale?** (imponibile medio per cedolino)
 - **Quanto costa all'erario ogni dipendente?** (stipendio + contributi previdenziali)
 - **Dove vivono i dipendenti pubblici?** (pendolarismo: 62% commuta, distanza media 78 km)
-- **Quanti giorni di malattia al mese?** (dato in verifica: unità non documentata, vedi issue #13)
+- **Quanti giorni di assenza in carriera per dipendente?** (cumulato, non un dato mensile: vedi issue #13)
 - **Quanto paga il datore di lavoro di contributi?** (73% del totale previdenziale INPDAP)
 
 ## Come accedere
@@ -49,7 +49,7 @@ I file `.parquet` in `out/data/mart/` sono leggibili da pandas, Polars, DuckDB, 
 
 ```bash
 pip install -e ".[dev,pipeline]"
-TOOLKIT_ALLOW_SCRIPT_SOURCE=1 make run
+make run
 ```
 
 ## Approfondimenti
