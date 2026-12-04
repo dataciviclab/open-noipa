@@ -1,19 +1,18 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repo": "open-noipa",
   "source_repo": "dataciviclab/open-noipa",
-  "updated_at": "2026-11-01",
+  "updated_at": "2026-12-04",
+  "gcs": {
+    "clean": "year",
+    "prefix": "open-noipa/"
+  },
   "datasets": [
     {
       "slug": "noipa_amministrati",
       "name": "Noipa Amministrati",
       "description": "Anagrafica personale PA — distribuzione per comune, fascia di eta', genere. Dati NoiPA/MEF (2019-2026), CSV aggregati dal portale open data.\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2019,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -22,65 +21,67 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2019,
+        "end": 2026
+      },
+      "partitions": {
+        "2019": 239890,
+        "2020": 246733,
+        "2021": 261612,
+        "2022": 257239,
+        "2023": 244914,
+        "2024": 245189,
+        "2025": 244267,
+        "2026": 231369
+      },
       "columns": [
         {
           "name": "comune_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eta_min",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_max",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "sesso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "numero",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_amministrati/*/noipa_amministrati_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_amministrati__mart_amministrati"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T19:49:52.952735+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "noipa_assenze",
       "name": "Noipa Assenze",
       "description": "Assenze contabilizzate personale PA — per causale, granularità oraria/giornaliera, comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2021-2026), CSV aggregati dal portale open data.\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2019,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -90,83 +91,87 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2019,
+        "end": 2026
+      },
+      "partitions": {
+        "2019": 1317928,
+        "2020": 1330755,
+        "2021": 1355209,
+        "2022": 1384373,
+        "2023": 1422196,
+        "2024": 1455230,
+        "2025": 1709585,
+        "2026": 1856397
+      },
       "columns": [
+        {
+          "name": "entry_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "comune_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "amministrazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eta_min",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_max",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "sesso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "motivazione_assenza",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "granularita_assenza",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "numero",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_assenze/*/noipa_assenze_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_assenze__mart_assenze"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T20:02:59.333129+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "noipa_contratti",
       "name": "Noipa Contratti",
       "description": "Contratti e inquadramenti personale PA — distribuzione per provincia, amministrazione, comparto, livello. Dati NoiPA/MEF (2019-2026).\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2019,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -177,83 +182,92 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2019,
+        "end": 2026
+      },
+      "partitions": {
+        "2019": 265215,
+        "2020": 261772,
+        "2021": 261643,
+        "2022": 267609,
+        "2023": 303590,
+        "2024": 313513,
+        "2025": 342392,
+        "2026": 320299
+      },
       "columns": [
+        {
+          "name": "entry_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "provincia_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "amministrazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eta_min",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_max",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "sesso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "comparto",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "inquadramento",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
+        },
+        {
+          "name": "inquadramento_id",
+          "type": "VARCHAR",
+          "role": "dimension"
         },
         {
           "name": "numero",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_contratti/*/noipa_contratti_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_contratti__mart_contratti"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T20:09:18.456424+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "noipa_pendolarismo",
       "name": "Noipa Pendolarismo",
       "description": "Pendolarismo personale PA — distribuzione per provincia, comune, distanza domicilio-lavoro. Dati NoiPA/MEF (2021-2026), CSV aggregati dal portale open data.\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2021,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -263,77 +277,80 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2021,
+        "end": 2026
+      },
+      "partitions": {
+        "2021": 292986,
+        "2022": 292433,
+        "2023": 295292,
+        "2024": 298089,
+        "2025": 272537,
+        "2026": 275699
+      },
       "columns": [
+        {
+          "name": "entry_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "provincia_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "comune_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "stesso_comune",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "ente",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "distance_min_KM",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "distance_max_KM",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "numero_amministrati",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_pendolarismo/*/noipa_pendolarismo_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_pendolarismo__mart_pendolarismo"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T20:11:51.639462+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "noipa_ritenute_fiscali",
       "name": "Noipa Ritenute Fiscali",
       "description": "Ritenute fiscali (IRPEF) personale PA — imponibile, importo IRPEF, numero cedolini per comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2019-2026).\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2019,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -344,83 +361,87 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2019,
+        "end": 2026
+      },
+      "partitions": {
+        "2019": 283243,
+        "2020": 284799,
+        "2021": 288023,
+        "2022": 293560,
+        "2023": 309445,
+        "2024": 314880,
+        "2025": 327892,
+        "2026": 314651
+      },
       "columns": [
+        {
+          "name": "entry_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "comune_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "amministrazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eta_min",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_max",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "sesso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "imponibile_fiscale",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "importo_IRPEF",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "numero_cedolini",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_ritenute_fiscali/*/noipa_ritenute_fiscali_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_ritenute_fiscali__mart_ritenute_fiscali"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T20:15:10.203177+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     },
     {
       "slug": "noipa_ritenute_previdenziali",
       "name": "Noipa Ritenute Previdenziali",
       "description": "Ritenute previdenziali personale PA — contributi INPS dipendente/datore per tipo, comune, amministrazione, genere, eta'. Dati NoiPA/MEF (2019-2026).\n",
-      "source": "",
       "source_id": "noipa_sparql",
-      "period": {
-        "start": 2019,
-        "end": 2026
-      },
       "tags": [
         "pa",
         "personale",
@@ -431,78 +452,86 @@
         "noipa"
       ],
       "category": "pubblica-amministrazione",
+      "period": {
+        "start": 2019,
+        "end": 2026
+      },
+      "partitions": {
+        "2019": 1121513,
+        "2020": 1252912,
+        "2021": 1289030,
+        "2022": 1324753,
+        "2023": 1403130,
+        "2024": 1418576,
+        "2025": 1512941,
+        "2026": 1461616
+      },
       "columns": [
+        {
+          "name": "entry_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "comune_della_sede",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "amministrazione",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "eta_min",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "eta_max",
           "type": "INTEGER",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "sesso",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "ritenuta_previdenziale",
           "type": "VARCHAR",
-          "role": "dimension",
-          "description": ""
+          "role": "dimension"
         },
         {
           "name": "importo_lavoratore",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "importo_datore",
           "type": "DOUBLE",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "numero_cedolini",
           "type": "BIGINT",
-          "role": "metric",
-          "description": ""
+          "role": "metric"
         },
         {
           "name": "month",
           "type": "BIGINT",
           "role": "dimension",
-          "description": "",
           "semantic_type": "month"
         }
       ],
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-clean/open-noipa/noipa_ritenute_previdenziali/*/noipa_ritenute_previdenziali_*_clean.parquet",
-        "multi_file": true
-      },
-      "stage": "incubating",
       "mart_refs": [
         "noipa_ritenute_previdenziali__mart_ritenute_previdenziali"
-      ]
+      ],
+      "last_run": {
+        "at": "2026-12-04T20:33:57.250272+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
     }
   ],
   "marts": [
@@ -510,300 +539,72 @@
       "slug": "noipa_amministrati__mart_amministrati",
       "dataset": "noipa_amministrati",
       "table": "mart_amministrati",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_amministrati/*/mart_amministrati.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "comune_della_sede",
+        "month"
+      ]
     },
     {
       "slug": "noipa_assenze__mart_assenze",
       "dataset": "noipa_assenze",
       "table": "mart_assenze",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_assenze/*/mart_assenze.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "motivazione_assenza",
+        "granularita_assenza",
+        "month"
+      ]
     },
     {
       "slug": "noipa_contratti__mart_contratti",
       "dataset": "noipa_contratti",
       "table": "mart_contratti",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_contratti/*/mart_contratti.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "provincia_della_sede",
+        "amministrazione",
+        "eta_min",
+        "eta_max",
+        "sesso",
+        "comparto",
+        "inquadramento",
+        "month"
+      ]
     },
     {
       "slug": "noipa_pendolarismo__mart_pendolarismo",
       "dataset": "noipa_pendolarismo",
       "table": "mart_pendolarismo",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_pendolarismo/*/mart_pendolarismo.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "provincia_della_sede",
+        "comune_della_sede",
+        "stesso_comune",
+        "month"
+      ]
     },
     {
       "slug": "noipa_ritenute_fiscali__mart_ritenute_fiscali",
       "dataset": "noipa_ritenute_fiscali",
       "table": "mart_ritenute_fiscali",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_ritenute_fiscali/*/mart_ritenute_fiscali.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "comune_della_sede",
+        "month"
+      ]
     },
     {
       "slug": "noipa_ritenute_previdenziali__mart_ritenute_previdenziali",
       "dataset": "noipa_ritenute_previdenziali",
       "table": "mart_ritenute_previdenziali",
-      "location": {
-        "type": "gcs",
-        "path": "gs://dataciviclab-mart/open-noipa/noipa_ritenute_previdenziali/*/mart_ritenute_previdenziali.parquet",
-        "multi_file": true
-      }
+      "layout": "glob",
+      "primary_key": [
+        "ritenuta_previdenziale",
+        "month"
+      ]
     }
   ],
-  "signals": [
-    {
-      "id": "noipa_amministrati",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_amministrati",
-      "detail": "anni 2019-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T123847Z_d6286053",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 188504,
-          "clean": 188504,
-          "mart": 25807
-        },
-        "output_bytes": {
-          "raw": 5772851,
-          "clean": 403040,
-          "mart": 176184
-        },
-        "started_at": "2026-11-01T12:38:47.395073+00:00",
-        "finished_at": "2026-11-01T12:39:01.396770+00:00",
-        "duration_seconds": 14.002
-      }
-    },
-    {
-      "id": "noipa_assenze",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_assenze",
-      "detail": "anni 2019-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T124717Z_5363482f",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 1519631,
-          "clean": 1519631,
-          "mart": 144
-        },
-        "output_bytes": {
-          "raw": 157903149,
-          "clean": 4350171,
-          "mart": 2929
-        },
-        "started_at": "2026-11-01T12:47:17.350856+00:00",
-        "finished_at": "2026-11-01T12:48:19.041577+00:00",
-        "duration_seconds": 61.691
-      }
-    },
-    {
-      "id": "noipa_contratti",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_contratti",
-      "detail": "anni 2019-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T125209Z_97b5b638",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 261303,
-          "clean": 261303,
-          "mart": 261154
-        },
-        "output_bytes": {
-          "raw": 29966475,
-          "clean": 578367,
-          "mart": 765938
-        },
-        "started_at": "2026-11-01T12:52:09.245133+00:00",
-        "finished_at": "2026-11-01T12:52:29.435884+00:00",
-        "duration_seconds": 20.191
-      }
-    },
-    {
-      "id": "noipa_pendolarismo",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_pendolarismo",
-      "detail": "anni 2021-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T125442Z_96ee92e7",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 226672,
-          "clean": 226672,
-          "mart": 51329
-        },
-        "output_bytes": {
-          "raw": 16993165,
-          "clean": 1035767,
-          "mart": 283598
-        },
-        "started_at": "2026-11-01T12:54:42.324364+00:00",
-        "finished_at": "2026-11-01T12:55:02.524281+00:00",
-        "duration_seconds": 20.2
-      }
-    },
-    {
-      "id": "noipa_ritenute_fiscali",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_ritenute_fiscali",
-      "detail": "anni 2019-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T125735Z_05b15d1f",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 250136,
-          "clean": 250136,
-          "mart": 25730
-        },
-        "output_bytes": {
-          "raw": 20720640,
-          "clean": 2572799,
-          "mart": 200279
-        },
-        "started_at": "2026-11-01T12:57:35.798057+00:00",
-        "finished_at": "2026-11-01T12:57:54.973775+00:00",
-        "duration_seconds": 19.176
-      }
-    },
-    {
-      "id": "noipa_ritenute_previdenziali",
-      "source_id": "noipa_sparql",
-      "status": "ok",
-      "label": "noipa_ritenute_previdenziali",
-      "detail": "anni 2019-2026 — mart: si",
-      "action": "",
-      "run": {
-        "run_id": "20261101T130554Z_1207a2a2",
-        "year": 2026,
-        "status": "SUCCESS",
-        "quality_score": {
-          "raw": 100,
-          "clean": 100,
-          "mart": 100
-        },
-        "output_rows": {
-          "raw": 1166754,
-          "clean": 1166754,
-          "mart": 438
-        },
-        "output_bytes": {
-          "raw": 108351344,
-          "clean": 10053649,
-          "mart": 7385
-        },
-        "started_at": "2026-11-01T13:05:54.961557+00:00",
-        "finished_at": "2026-11-01T13:06:52.963359+00:00",
-        "duration_seconds": 58.002
-      }
-    }
-  ],
-  "codelists": [],
-  "entities": {
-    "entities": {
-      "Tempo": {
-        "entity": "Tempo",
-        "label": "Tempo / data",
-        "datasets": [
-          {
-            "slug": "noipa_amministrati",
-            "name": "Noipa Amministrati",
-            "column": "month",
-            "semantic_type": "month"
-          },
-          {
-            "slug": "noipa_assenze",
-            "name": "Noipa Assenze",
-            "column": "month",
-            "semantic_type": "month"
-          },
-          {
-            "slug": "noipa_contratti",
-            "name": "Noipa Contratti",
-            "column": "month",
-            "semantic_type": "month"
-          },
-          {
-            "slug": "noipa_pendolarismo",
-            "name": "Noipa Pendolarismo",
-            "column": "month",
-            "semantic_type": "month"
-          },
-          {
-            "slug": "noipa_ritenute_fiscali",
-            "name": "Noipa Ritenute Fiscali",
-            "column": "month",
-            "semantic_type": "month"
-          },
-          {
-            "slug": "noipa_ritenute_previdenziali",
-            "name": "Noipa Ritenute Previdenziali",
-            "column": "month",
-            "semantic_type": "month"
-          }
-        ],
-        "types": {
-          "month": 6
-        }
-      }
-    },
-    "bridges": []
-  }
+  "checks": [],
+  "codelists": []
 }
