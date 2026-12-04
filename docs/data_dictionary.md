@@ -3,8 +3,10 @@
 ## Nota comune
 
 `entry_id` è l'IRI della entry aggregata nel grafo NoiPA (chiave tecnica della
-riga), **non un identificativo di persona**. È presente nei clean dei dataset
-migrati a SPARQL.
+riga), **non un identificativo di persona**. È presente nei clean di
+`noipa_assenze`, `noipa_contratti`, `noipa_pendolarismo`,
+`noipa_ritenute_fiscali` e `noipa_ritenute_previdenziali`. `noipa_amministrati`
+non lo espone: il suo grano coincide con il CSV e non serve una chiave di entry.
 
 ## noipa_amministrati
 
