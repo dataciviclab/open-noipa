@@ -1,5 +1,7 @@
 out/
 raw_input.csv
+batch.txt
+.tmp/
 __pycache__/
 *.pyc
 .pytest_cache/
