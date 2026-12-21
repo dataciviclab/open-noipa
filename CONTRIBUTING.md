@@ -26,10 +26,17 @@ passati attraverso clean (cast) e mart (aggregazione).
 ### Eseguire
 
 ```bash
-make run      # tutti i dataset
-make check    # valida config
+make run      # alias run-all: batch di tutti i dataset
+make run/<slug>        # un solo dataset (es. run/noipa_assenze)
+make run-raw|run-clean|run-mart  # batch su un solo layer (input in locale)
+make run-all YEARS=latest        # solo ultimo anno configurato (es. 2026)
+make run-all YEARS=2024,2025     # lista esplicita
+make check    # preflight aggregato di tutte le config
 make clean    # pulisci output
 ```
+
+In CI `years` si passa da `workflow_dispatch` (il reusable lo esporta come
+`DCL_PIPELINE_YEARS`); default vuoto = tutti gli anni.
 
 ## Fonte dati
 
