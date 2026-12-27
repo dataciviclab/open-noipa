@@ -12,6 +12,7 @@ Markers: contract (contratto pubblico, artifact format).
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -151,14 +152,29 @@ def test_required_tables_and_rules_match_declared_marts(dataset_configs: list[Pa
 
 @pytest.mark.contract
 def test_no_run_outputs_committed() -> None:
-    if not OUT_DIR.exists():
-        return
+    """Gli output di run non devono essere tracciati da git.
+
+    Il check guarda i file *tracciati* (`git ls-files`), non il filesystem:
+    un run locale legittimo popola `out/` ma resta ignorato da `.gitignore`.
+    Il fallimento quando un output di run e' tracciato da git e' intenzionale:
+    il test intercetta un artefatto che non dovrebbe essere versionato.
+    """
+    try:
+        tracked = subprocess.run(
+            ["git", "ls-files", "--", "out"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.splitlines()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pytest.skip("git non disponibile: skip check output tracciati")
+
     offenders: list[str] = []
-    for path in OUT_DIR.rglob("*"):
-        if not path.is_file():
-            continue
+    for rel in tracked:
+        path = Path(rel)
         if path.name == "README.md":
             continue
         if path.suffix.lower() in BLOCKED_OUT_EXTENSIONS or "_runs" in path.parts:
-            offenders.append(str(path.relative_to(REPO_ROOT)).replace("\\", "/"))
+            offenders.append(str(path).replace("\\", "/"))
     assert not offenders, f"Non committare output di run in out/: {offenders}"
