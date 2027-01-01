@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-noipa",
   "source_repo": "dataciviclab/open-noipa",
-  "updated_at": "2026-12-04",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "open-noipa/"
@@ -72,7 +72,7 @@
         "noipa_amministrati__mart_amministrati"
       ],
       "last_run": {
-        "at": "2026-12-04T19:49:52.952735+00:00",
+        "at": "2027-01-01T14:28:31.052775+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -162,7 +162,7 @@
         "noipa_assenze__mart_assenze"
       ],
       "last_run": {
-        "at": "2026-12-04T20:02:59.333129+00:00",
+        "at": "2027-01-01T14:41:52.852407+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -258,7 +258,7 @@
         "noipa_contratti__mart_contratti"
       ],
       "last_run": {
-        "at": "2026-12-04T20:09:18.456424+00:00",
+        "at": "2027-01-01T14:49:13.095280+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -341,7 +341,7 @@
         "noipa_pendolarismo__mart_pendolarismo"
       ],
       "last_run": {
-        "at": "2026-12-04T20:11:51.639462+00:00",
+        "at": "2027-01-01T14:51:51.123805+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -432,7 +432,7 @@
         "noipa_ritenute_fiscali__mart_ritenute_fiscali"
       ],
       "last_run": {
-        "at": "2026-12-04T20:15:10.203177+00:00",
+        "at": "2027-01-01T14:55:15.418089+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -528,7 +528,7 @@
         "noipa_ritenute_previdenziali__mart_ritenute_previdenziali"
       ],
       "last_run": {
-        "at": "2026-12-04T20:33:57.250272+00:00",
+        "at": "2027-01-01T15:17:55.852938+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -605,6 +605,105 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "noipa_amministrati",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_assenze",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_contratti",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_pendolarismo",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_ritenute_fiscali",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_ritenute_previdenziali",
+      "status": "warn",
+      "detail": "category 'pubblica-amministrazione' fuori dal vocabolario",
+      "action": "usare una categoria del vocabolario chiuso (Appendice A; `support` è ammesso per i dataset di supporto)",
+      "rule": "invalid_category"
+    },
+    {
+      "id": "noipa_amministrati",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_assenze",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_contratti",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_pendolarismo",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_ritenute_fiscali",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_ritenute_previdenziali",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "noipa_contratti",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "noipa_pendolarismo",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    }
+  ],
   "codelists": []
 }
